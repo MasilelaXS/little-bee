@@ -1,0 +1,54 @@
+:root {
+  /* Primary Bee Colors (Amber/Orange) - Keep these as main theme */
+  --bee-amber: #f59e0b;
+  --bee-amber-light: #fbbf24;
+  --bee-amber-dark: #d97706;
+  --bee-orange: #ea580c;
+  --bee-orange-light: #fb923c;
+  --bee-orange-dark: #c2410c;
+  
+  /* Accent Green Color - Use as complementary accent */
+  --accent-green: #84b693;
+  --accent-green-light: #a6c9b1;
+  --accent-green-dark: #6a9c7a;
+  --accent-green-50: rgba(132, 182, 147, 0.1);
+  --accent-green-100: rgba(132, 182, 147, 0.2);
+  --accent-green-200: rgba(132, 182, 147, 0.3);
+}
+
+/* Green accent color utilities */
+.bg-accent-green {
+  background-color: var(--accent-green);
+}
+
+.bg-accent-green-light {
+  background-color: var(--accent-green-light);
+}
+
+.bg-accent-green-dark {
+  background-color: var(--accent-green-dark);
+}
+
+.text-accent-green {
+  color: var(--accent-green);
+}
+
+.text-accent-green-dark {
+  color: var(--accent-green-dark);
+}
+
+.border-accent-green {
+  border-color: var(--accent-green);
+}
+
+.hover\:bg-accent-green:hover {
+  background-color: var(--accent-green);
+}
+
+.hover\:text-accent-green:hover {
+  color: var(--accent-green);
+}
+
+.focus\:ring-accent-green:focus {
+  box-shadow: 0 0 0 3px var(--accent-green-200);
+}
