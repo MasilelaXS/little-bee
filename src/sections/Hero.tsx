@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Baby, Clock, GraduationCap, ChevronDown } from 'lucide-react'
-import { useInstitution } from '../contexts/InstitutionContext'
-import InstitutionToggle from '../components/InstitutionToggle'
+import InstitutionSelector from '../components/InstitutionSelector'
 
 const Hero: React.FC = () => {
   const [currentWord, setCurrentWord] = useState(0)
-  const { activeInstitution } = useInstitution()
+  const [activeInstitution, setActiveInstitution] = useState<'daycare' | 'memis'>('daycare')
   
   const daycareWords = ['Play', 'Read', 'Learn', 'Grow', 'Explore']
   const memisWords = ['Learn', 'Achieve', 'Excel', 'Succeed', 'Thrive']
@@ -57,23 +55,22 @@ const Hero: React.FC = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-        {/* Institution Toggle */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.1 }}
-        >
-          <InstitutionToggle />
-        </motion.div>
+        {/* Institution Selector */}
+        <InstitutionSelector 
+          activeInstitution={activeInstitution}
+          onSelect={setActiveInstitution}
+        />
 
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.3 }}
+          transition={{ duration: 1, delay: 0.2 }}
           className="mb-8"
         >
           <h2 className="text-xl md:text-2xl font-light mb-4 text-amber-100">
-            {activeInstitution === 'daycare' ? 'At Little Bee Daycare we' : 'At MEMIS Primary School we'}
+            {activeInstitution === 'daycare' 
+              ? 'At Little Bee Daycare we' 
+              : 'At MEMIS Primary School we'}
           </h2>
           
           <h1 className="text-5xl md:text-7xl font-bold mb-6">
@@ -97,9 +94,8 @@ const Hero: React.FC = () => {
           className="text-lg md:text-xl text-amber-100 mb-8 max-w-2xl mx-auto leading-relaxed"
         >
           {activeInstitution === 'daycare' 
-            ? "Nurturing young minds in a safe, stimulating environment where children can grow, learn, and discover their potential."
-            : "Empowering primary school learners with quality education, building strong foundations in academics and character development."
-          }
+            ? 'Nurturing young minds in a safe, stimulating environment where children can grow, learn, and discover their potential.'
+            : 'Providing quality primary education with a comprehensive curriculum that prepares students for academic excellence and future success.'}
         </motion.p>
 
         <motion.div
@@ -110,24 +106,38 @@ const Hero: React.FC = () => {
         >
           <motion.button
             onClick={scrollToAbout}
-            className="text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl bg-accent-green hover:bg-green-600"
+            className="text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl"
+            style={{
+              backgroundColor: '#84b693',
+              '--hover-bg': '#6a9c7a'
+            } as React.CSSProperties}
+            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#6a9c7a'}
+            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#84b693'}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            Learn More About Us
+            {activeInstitution === 'daycare' ? 'Learn More About Us' : 'Learn About MEMIS'}
           </motion.button>
           
           <motion.a
             href={activeInstitution === 'daycare' 
-              ? "/assets/pdfs/application-forms-little-bee-2026.pdf"
-              : "/assets/pdfs/application-forms-little-bee-2026.pdf" // Will be separate MEMIS form
-            }
+              ? '/assets/pdfs/application-forms-little-bee-2026.pdf'
+              : '/assets/pdfs/application-forms-memis-2026.pdf'}
             target="_blank"
-            className="bg-transparent border-2 border-white hover:bg-white hover:text-accent-green text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300"
+            className="bg-transparent border-2 border-white hover:bg-white text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300"
+            style={{'--hover-text-color': '#84b693'} as React.CSSProperties}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = 'white'
+              e.currentTarget.style.color = '#84b693'
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'transparent'
+              e.currentTarget.style.color = 'white'
+            }}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            {activeInstitution === 'daycare' ? 'Apply for Daycare 2026' : 'Apply for Grade 1-4 2026'}
+            {activeInstitution === 'daycare' ? 'Apply for Daycare 2026' : 'Apply for MEMIS 2026'}
           </motion.a>
         </motion.div>
 
@@ -139,9 +149,9 @@ const Hero: React.FC = () => {
           className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8"
         >
           {[
-            { icon: Baby, title: '12 months - 6 years', desc: 'Age-appropriate programs' },
-            { icon: Clock, title: '06:00 - 18:00', desc: 'Monday to Friday' },
-            { icon: GraduationCap, title: 'Qualified Staff', desc: '4-5 years experience' }
+            { icon: '👶', title: '12 months - 6 years', desc: 'Age-appropriate programs' },
+            { icon: '⏰', title: '06:00 - 18:00', desc: 'Monday to Friday' },
+            { icon: '🎓', title: 'Qualified Staff', desc: '4-5 years experience' }
           ].map((feature, index) => (
             <motion.div
               key={index}
@@ -149,9 +159,7 @@ const Hero: React.FC = () => {
               whileHover={{ scale: 1.05, backgroundColor: 'rgba(255, 255, 255, 0.15)' }}
               transition={{ duration: 0.3 }}
             >
-              <div className="flex justify-center mb-3">
-                <feature.icon className="w-8 h-8 text-amber-300" />
-              </div>
+              <div className="text-3xl mb-3">{feature.icon}</div>
               <h3 className="font-semibold text-lg mb-2">{feature.title}</h3>
               <p className="text-white text-sm">{feature.desc}</p>
             </motion.div>
@@ -169,7 +177,9 @@ const Hero: React.FC = () => {
           onClick={scrollToAbout}
           className="text-white hover:text-amber-300 transition-colors"
         >
-          <ChevronDown className="w-6 h-6" />
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
         </button>
       </motion.div>
     </section>
