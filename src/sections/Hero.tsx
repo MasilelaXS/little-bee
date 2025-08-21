@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
+import { useInstitution } from '../contexts/InstitutionContext'
 import InstitutionSelector from '../components/InstitutionSelector'
 
 const Hero: React.FC = () => {
   const [currentWord, setCurrentWord] = useState(0)
-  const [activeInstitution, setActiveInstitution] = useState<'daycare' | 'memis'>('daycare')
+  const { activeInstitution, setActiveInstitution } = useInstitution()
   
   const daycareWords = ['Play', 'Read', 'Learn', 'Grow', 'Explore']
   const memisWords = ['Learn', 'Achieve', 'Excel', 'Succeed', 'Thrive']
@@ -54,7 +55,7 @@ const Hero: React.FC = () => {
       </motion.div>
 
       {/* Content */}
-      <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+      <div className="relative z-10 text-center text-white px-4 py-16 md:py-24 max-w-4xl mx-auto">
         {/* Institution Selector */}
         <InstitutionSelector 
           activeInstitution={activeInstitution}

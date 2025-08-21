@@ -1,0 +1,120 @@
+{
+  "daycare_hero_features": {
+    "id": 1,
+    "institution_id": 1,
+    "title": "Little Bee Hero Features",
+    "slug": "daycare-hero-features",
+    "data": {
+      "features": [
+        {
+          "icon": "Baby",
+          "title": "Ages 18 months - 6 years",
+          "description": "Age-appropriate programs for every development stage"
+        },
+        {
+          "icon": "Clock",
+          "title": "Flexible Hours",
+          "description": "Open 6:00 AM - 6:00 PM to fit your schedule"
+        },
+        {
+          "icon": "GraduationCap",
+          "title": "School Readiness",
+          "description": "Comprehensive Grade R preparation program"
+        }
+      ],
+      "highlightWords": ["nurture", "grow", "learn", "play", "develop"]
+    },
+    "status": "published"
+  },
+  "memis_hero_features": {
+    "id": 2,
+    "institution_id": 2,
+    "title": "MEMIS Hero Features",
+    "slug": "memis-hero-features",
+    "data": {
+      "features": [
+        {
+          "icon": "GraduationCap",
+          "title": "Grade 1-5 Excellence",
+          "description": "Quality primary education foundation"
+        },
+        {
+          "icon": "BookOpen",
+          "title": "Core Curriculum",
+          "description": "Mathematics, English, Life Skills & Languages"
+        },
+        {
+          "icon": "Users",
+          "title": "Qualified Teachers",
+          "description": "Experienced educators dedicated to your child"
+        }
+      ],
+      "highlightWords": ["excel", "achieve", "learn", "grow", "succeed"]
+    },
+    "status": "published"
+  },
+  "daycare_about_features": {
+    "id": 3,
+    "institution_id": 1,
+    "title": "Little Bee About Features",
+    "slug": "daycare-about-features",
+    "data": {
+      "features": [
+        {
+          "icon": "Target",
+          "title": "Play-Based Learning",
+          "description": "Age-appropriate curriculum",
+          "accentColor": "border-accent-green"
+        },
+        {
+          "icon": "Shield",
+          "title": "Safe Environment",
+          "description": "Secure and nurturing space"
+        },
+        {
+          "icon": "Users",
+          "title": "Experienced Caregivers",
+          "description": "Qualified early childhood professionals"
+        },
+        {
+          "icon": "Star",
+          "title": "Individual Growth",
+          "description": "Personalized attention for each child"
+        }
+      ]
+    },
+    "status": "published"
+  },
+  "memis_about_features": {
+    "id": 4,
+    "institution_id": 2,
+    "title": "MEMIS About Features",
+    "slug": "memis-about-features",
+    "data": {
+      "features": [
+        {
+          "icon": "GraduationCap",
+          "title": "Academic Excellence",
+          "description": "Quality primary education",
+          "accentColor": "border-accent-green"
+        },
+        {
+          "icon": "BookOpen",
+          "title": "Core Subjects",
+          "description": "Mathematics, English, Life Skills"
+        },
+        {
+          "icon": "UserCheck",
+          "title": "Qualified Teachers",
+          "description": "Experienced primary educators"
+        },
+        {
+          "icon": "Award",
+          "title": "Character Building",
+          "description": "Values-based education"
+        }
+      ]
+    },
+    "status": "published"
+  }
+}

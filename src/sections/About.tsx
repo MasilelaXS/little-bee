@@ -103,7 +103,7 @@ const About: React.FC = () => {
             <p className="text-gray-600 leading-relaxed">
               {activeInstitution === 'daycare' 
                 ? "Little Bee daycare & Creche is situated in Mogorwane village (Lehwelereng section) within Makhuduthamaga local Municipality in Sekhukhune. We cater for children from 12 months to 6 years of age."
-                : "MEMIS Primary School is located in Mogorwane village (Lehwelereng section) within Makhuduthamaga local Municipality in Sekhukhune. We provide quality primary education for Grades 1-4."
+                : "MEMIS Primary School is located in Mogorwane village (Lehwelereng section) within Makhuduthamaga local Municipality in Sekhukhune. We provide quality primary education for Grades 1-5."
               }
             </p>
             

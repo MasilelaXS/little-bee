@@ -1,0 +1,115 @@
+{
+  "memis_fees": {
+    "id": 1,
+    "institution_id": 2,
+    "title": "2026 MEMIS Fee Structure",
+    "slug": "memis-fees-2026",
+    "data": {
+      "enrollment": {
+        "newLearners": 1900,
+        "reRegistration": 1750
+      },
+      "monthlyFees": {
+        "grades": "Grade 1 – 5",
+        "monthly": 1750,
+        "annual": 19250,
+        "discounted": 18287.50
+      },
+      "bankingDetails": {
+        "accountName": "Motau English Independent School",
+        "bank": "NEDBANK",
+        "accountNumber": "129 572 2720",
+        "branchCode": "198 765",
+        "accountType": "Current Account"
+      },
+      "uniform": {
+        "shorts": 180,
+        "golfShirt": 220,
+        "jersey": 330,
+        "tracksuits": 550,
+        "sunHat": 160,
+        "socks": 90,
+        "schoolBag": 260,
+        "beanie": 200,
+        "longSleeveShirt": 125,
+        "shortSleeveShirt": 110,
+        "skirt": 170,
+        "blazerPlusTie": 660
+      },
+      "uniformBanking": {
+        "bank": "Capitec",
+        "accountNumber": "1265210797",
+        "accountHolder": "RV Motau"
+      },
+      "importantNotes": [
+        "If you have more than one child (biological/legal) in the school, a R50 discount will be given monthly on the eldest child's school fee account only.",
+        "COMPULSORY FEES must be paid BEFORE the learner starts school: Registration/Enrolment and 1st month School Fees.",
+        "Proof of payment must be emailed to mogorwane@littlebeedaycare.co.za.",
+        "Reference when paying fees must be Surname, Initials and Grade (e.g. MOTAU RV G1).",
+        "If your account is in arrears by one (1) month, your child will not be allowed to return to school UNTIL ALL FEES ARE PAID UP TO DATE.",
+        "You must give the office one (1) month written notice if you withdraw your child from the school.",
+        "Please note that the school will not accept November notice for December."
+      ]
+    },
+    "status": "published"
+  },
+  "daycare_fees": {
+    "id": 2,
+    "institution_id": 1,
+    "title": "2026 Little Bee Fee Structure",
+    "slug": "little-bee-fees-2026",
+    "data": {
+      "enrollment": {
+        "newLearners": 1200,
+        "reRegistration": 1000
+      },
+      "monthlyFees": {
+        "regular": {
+          "monthly": 1200,
+          "annual": 13200,
+          "discounted": 12540.00,
+          "quarterly": 3600
+        },
+        "withDiaper": {
+          "monthly": 1350,
+          "annual": 14850,
+          "discounted": 14107.50,
+          "quarterly": 4050
+        }
+      },
+      "bankingDetails": {
+        "accountName": "LITTLE BEE DAYCARE CRECHE",
+        "bank": "NEDBANK",
+        "accountNumber": "125 248 9803",
+        "branchCode": "198 765",
+        "accountType": "Current Account"
+      },
+      "uniform": {
+        "shorts": 150,
+        "golfShirt": 180,
+        "jersey": 320,
+        "tracksuits": 480,
+        "sunHat": 150,
+        "socks": 90,
+        "schoolBag": 220,
+        "beanie": 200
+      },
+      "toiletries": [
+        "Baby wipes",
+        "Nappies (if applicable)",
+        "Cream",
+        "Toilet paper",
+        "Tissues",
+        "Hand sanitizer"
+      ],
+      "importantNotes": [
+        "Fees are due by the 7th of each month.",
+        "Late payment fee of R100 applies after the 7th.",
+        "One month written notice required for withdrawal.",
+        "Quarterly payments receive one month free.",
+        "All children must bring toiletries monthly."
+      ]
+    },
+    "status": "published"
+  }
+}

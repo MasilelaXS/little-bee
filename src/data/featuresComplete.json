@@ -1,0 +1,281 @@
+{
+  "daycare": {
+    "hero_features": {
+      "id": 1,
+      "title": "Little Bee Hero Features",
+      "data": {
+        "features": [
+          {
+            "icon": "Baby",
+            "title": "Ages 18 months - 6 years", 
+            "description": "Age-appropriate programs for every development stage"
+          },
+          {
+            "icon": "Clock",
+            "title": "Flexible Hours",
+            "description": "Open 6:00 AM - 6:00 PM to fit your schedule"
+          },
+          {
+            "icon": "GraduationCap", 
+            "title": "School Readiness",
+            "description": "Comprehensive Grade R preparation program"
+          }
+        ],
+        "highlight_words": ["nurture", "grow", "learn", "play", "develop", "explore", "discover"]
+      }
+    },
+    "about_features": {
+      "id": 2,
+      "title": "Little Bee About Features",
+      "data": {
+        "features": [
+          {
+            "icon": "Target",
+            "title": "Play-Based Learning",
+            "description": "Age-appropriate curriculum designed for optimal development",
+            "accent_color": "border-accent-green"
+          },
+          {
+            "icon": "Shield", 
+            "title": "Safe Environment",
+            "description": "Secure and nurturing space for children to thrive"
+          },
+          {
+            "icon": "Users",
+            "title": "Experienced Caregivers", 
+            "description": "Qualified early childhood professionals with 4-5 years experience"
+          },
+          {
+            "icon": "Star",
+            "title": "Individual Growth",
+            "description": "Personalized attention for each child's unique development"
+          },
+          {
+            "icon": "Heart",
+            "title": "Emotional Support",
+            "description": "Nurturing emotional intelligence and social skills"
+          },
+          {
+            "icon": "Palette",
+            "title": "Creative Expression",
+            "description": "Art, music, and creative activities to foster imagination"
+          }
+        ]
+      }
+    },
+    "facility_features": {
+      "id": 3,
+      "title": "Little Bee Facilities", 
+      "data": {
+        "features": [
+          {
+            "icon": "Home",
+            "title": "Modern Facilities",
+            "description": "Clean, safe, and well-equipped learning environments"
+          },
+          {
+            "icon": "TreePine",
+            "title": "Outdoor Play Areas",
+            "description": "Secure outdoor spaces for physical development and exploration"
+          },
+          {
+            "icon": "Utensils",
+            "title": "Nutritious Meals",
+            "description": "Healthy, balanced meals and snacks provided daily"
+          },
+          {
+            "icon": "Bed",
+            "title": "Rest Areas", 
+            "description": "Comfortable nap areas for younger children's rest needs"
+          },
+          {
+            "icon": "Camera",
+            "title": "Parent Communication",
+            "description": "Regular updates and photos of your child's activities"
+          },
+          {
+            "icon": "Car",
+            "title": "Safe Transportation",
+            "description": "Optional transport service for working parents"
+          }
+        ]
+      }
+    }
+  },
+  "memis": {
+    "hero_features": {
+      "id": 4,
+      "title": "MEMIS Hero Features",
+      "data": {
+        "features": [
+          {
+            "icon": "GraduationCap",
+            "title": "Grade 1-5 Excellence",
+            "description": "Quality primary education foundation for academic success"
+          },
+          {
+            "icon": "BookOpen", 
+            "title": "Core Curriculum",
+            "description": "Mathematics, English, Life Skills & Additional Languages"
+          },
+          {
+            "icon": "Users",
+            "title": "Qualified Teachers",
+            "description": "Experienced educators dedicated to your child's success"
+          }
+        ],
+        "highlight_words": ["excel", "achieve", "learn", "grow", "succeed", "thrive", "accomplish"]
+      }
+    },
+    "about_features": {
+      "id": 5, 
+      "title": "MEMIS About Features",
+      "data": {
+        "features": [
+          {
+            "icon": "GraduationCap",
+            "title": "Academic Excellence", 
+            "description": "Quality primary education with focus on academic achievement",
+            "accent_color": "border-accent-green"
+          },
+          {
+            "icon": "BookOpen",
+            "title": "Core Subjects",
+            "description": "Comprehensive curriculum in Mathematics, English, and Life Skills"
+          },
+          {
+            "icon": "UserCheck",
+            "title": "Qualified Teachers",
+            "description": "Experienced primary educators committed to student success"
+          },
+          {
+            "icon": "Award",
+            "title": "Character Building", 
+            "description": "Values-based education developing responsible citizens"
+          },
+          {
+            "icon": "Brain",
+            "title": "Critical Thinking",
+            "description": "Developing analytical and problem-solving skills"
+          },
+          {
+            "icon": "Globe",
+            "title": "Global Perspective",
+            "description": "Preparing students for an interconnected world"
+          }
+        ]
+      }
+    },
+    "academic_features": {
+      "id": 6,
+      "title": "MEMIS Academic Excellence",
+      "data": {
+        "features": [
+          {
+            "icon": "Calculator",
+            "title": "Mathematics Mastery",
+            "description": "Strong foundation in numerical literacy and problem-solving"
+          },
+          {
+            "icon": "BookOpen",
+            "title": "Language Proficiency", 
+            "description": "English home language and additional language development"
+          },
+          {
+            "icon": "Microscope",
+            "title": "Science Exploration",
+            "description": "Natural Sciences and Technology for Grades 3-5"
+          },
+          {
+            "icon": "Map",
+            "title": "Social Sciences",
+            "description": "Geography, History, and Social Studies integration"
+          },
+          {
+            "icon": "Palette",
+            "title": "Creative Arts",
+            "description": "Music, art, and creative expression opportunities"
+          },
+          {
+            "icon": "Users",
+            "title": "Life Skills",
+            "description": "Personal development and life orientation education"
+          }
+        ]
+      }
+    }
+  },
+  "shared_features": {
+    "contact_features": {
+      "id": 7,
+      "title": "Contact Information",
+      "data": {
+        "operating_hours": {
+          "monday_friday": "06:00 - 18:00",
+          "saturday": "07:00 - 13:00 (Daycare only)",
+          "sunday": "Closed"
+        },
+        "contact_methods": [
+          {
+            "icon": "Phone",
+            "title": "Call Us",
+            "daycare": "065 999 2663",
+            "memis": "083 565 9463",
+            "description": "Speak directly with our staff"
+          },
+          {
+            "icon": "Mail", 
+            "title": "Email Us",
+            "daycare": "mogorwane@littlebeedaycare.co.za",
+            "memis": "info@memisprimary.co.za",
+            "description": "Send us a message anytime"
+          },
+          {
+            "icon": "MapPin",
+            "title": "Visit Us",
+            "address": "Mogorwane village (Lehwelereng section), Makhuduthamaga Local Municipality, Sekhukhune",
+            "description": "Come see our facilities in person"
+          }
+        ]
+      }
+    },
+    "general_features": {
+      "id": 8,
+      "title": "Why Choose Us",
+      "data": {
+        "features": [
+          {
+            "icon": "Clock",
+            "title": "Experienced Team",
+            "description": "4-5 years of working together as a stable, dedicated team"
+          },
+          {
+            "icon": "Shield",
+            "title": "Safe Environment", 
+            "description": "Secure facilities with safety as our top priority"
+          },
+          {
+            "icon": "Heart",
+            "title": "Caring Approach",
+            "description": "Nurturing environment where every child feels valued"
+          },
+          {
+            "icon": "Award",
+            "title": "Quality Education",
+            "description": "Preparing children for South African and International schools"
+          },
+          {
+            "icon": "Users",
+            "title": "Parent Partnership",
+            "description": "Strong communication and collaboration with families"
+          },
+          {
+            "icon": "Star",
+            "title": "Individual Attention",
+            "description": "Small class sizes ensuring personalized care and education"
+          }
+        ]
+      }
+    }
+  }
+}
