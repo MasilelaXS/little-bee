@@ -51,13 +51,6 @@ const AdminLogin: React.FC = () => {
           <p className="text-gray-600">Little Bee & MEMIS Administration</p>
         </div>
 
-        {/* Demo Credentials Info */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-          <h3 className="text-sm font-semibold text-blue-800 mb-2">Demo Credentials:</h3>
-          <p className="text-xs text-blue-700">Username: <code className="bg-blue-100 px-1 rounded">admin</code></p>
-          <p className="text-xs text-blue-700">Password: <code className="bg-blue-100 px-1 rounded">admin123</code></p>
-        </div>
-
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-6">
           {error && (

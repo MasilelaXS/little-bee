@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test</title>
+</head>
+<body>
+    <h1>Little Bee API Integration Test</h1>
+    <div id="status">Testing...</div>
+    <div id="results"></div>
+
+    <script>
+        async function testApi() {
+            const statusDiv = document.getElementById('status');
+            const resultsDiv = document.getElementById('results');
+            
+            try {
+                statusDiv.innerHTML = '🔄 Testing API connection...';
+                
+                // Test health endpoint
+                const healthResponse = await fetch('/api/health');
+                const healthData = await healthResponse.json();
+                
+                if (healthData.success) {
+                    statusDiv.innerHTML = '✅ API Connection Successful!';
+                    resultsDiv.innerHTML = `
+                        <h2>Health Check Results:</h2>
+                        <pre>${JSON.stringify(healthData, null, 2)}</pre>
+                    `;
+                    
+                    // Test institutions endpoint
+                    try {
+                        const instResponse = await fetch('/api/institutions');
+                        const instData = await instResponse.json();
+                        resultsDiv.innerHTML += `
+                            <h2>Institutions Data:</h2>
+                            <pre>${JSON.stringify(instData, null, 2)}</pre>
+                        `;
+                    } catch (error) {
+                        resultsDiv.innerHTML += `
+                            <h2>Institutions Test:</h2>
+                            <p style="color: red;">Error: ${error.message}</p>
+                        `;
+                    }
+                } else {
+                    statusDiv.innerHTML = '❌ API Connection Failed';
+                    resultsDiv.innerHTML = `<pre>${JSON.stringify(healthData, null, 2)}</pre>`;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '❌ Connection Error';
+                resultsDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+        
+        // Run test when page loads
+        testApi();
+    </script>
+</body>
+</html>

@@ -43,14 +43,39 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     // Check for existing session
     const checkSession = async () => {
       try {
-        // For now, check localStorage for demo purposes
-        // In production, this would check with PHP backend
-        const storedUser = localStorage.getItem('admin_user')
-        if (storedUser) {
-          setUser(JSON.parse(storedUser))
+        // Check for stored token
+        const token = localStorage.getItem('auth_token')
+        if (token) {
+          // Verify token with API
+          const response = await fetch('/api/auth/me', {
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          })
+          
+          if (response.ok) {
+            const data = await response.json()
+            if (data.success && data.user) {
+              setUser(data.user)
+            } else if (data.success && data.data && data.data.user) {
+              // Handle nested structure
+              setUser(data.data.user)
+            } else {
+              // Invalid token, remove it
+              localStorage.removeItem('auth_token')
+              localStorage.removeItem('admin_user')
+            }
+          } else {
+            // Invalid token, remove it
+            localStorage.removeItem('auth_token')
+            localStorage.removeItem('admin_user')
+          }
         }
       } catch (error) {
         console.error('Session check failed:', error)
+        // Clean up invalid tokens
+        localStorage.removeItem('auth_token')
+        localStorage.removeItem('admin_user')
       } finally {
         setIsLoading(false)
       }
@@ -62,36 +87,72 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const login = async (username: string, password: string): Promise<boolean> => {
     try {
       setIsLoading(true)
+      console.log('🔐 Attempting login with API...')
       
-      // For demo purposes, hardcoded admin credentials
-      // In production, this would call PHP API
-      if (username === 'admin' && password === 'admin123') {
-        const userData: User = {
-          id: 1,
-          username: 'admin',
-          email: 'admin@littlebeedaycare.co.za',
-          full_name: 'Administrator',
-          role: 'super_admin'
-        }
+      // Call the real API login endpoint
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ username, password })
+      })
+      
+      console.log('📡 API Response status:', response.status)
+      
+      if (response.ok) {
+        const data = await response.json()
+        console.log('📄 API Response data:', data)
         
-        setUser(userData)
-        localStorage.setItem('admin_user', JSON.stringify(userData))
-        return true
+        if (data.success && data.data) {
+          // Check if user and token are in the data object
+          const { user, token } = data.data
+          if (user && token) {
+            console.log('✅ Login successful, setting user data')
+            setUser(user)
+            // Store both user data and token
+            localStorage.setItem('admin_user', JSON.stringify(user))
+            localStorage.setItem('auth_token', token)
+            return true
+          } else {
+            console.log('❌ Login failed: Missing user or token in data')
+          }
+        } else {
+          console.log('❌ Login failed: Invalid response format')
+        }
+      } else {
+        console.log('❌ Login failed: HTTP error', response.status)
       }
       
       return false
     } catch (error) {
-      console.error('Login failed:', error)
+      console.error('❌ Login failed with error:', error)
       return false
     } finally {
       setIsLoading(false)
     }
   }
 
-  const logout = () => {
-    setUser(null)
-    localStorage.removeItem('admin_user')
-    // In production, this would also call PHP API to destroy session
+  const logout = async () => {
+    try {
+      const token = localStorage.getItem('auth_token')
+      if (token) {
+        // Call API logout endpoint
+        await fetch('/api/auth/logout', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        })
+      }
+    } catch (error) {
+      console.error('Logout API call failed:', error)
+    } finally {
+      // Always clear local data
+      setUser(null)
+      localStorage.removeItem('admin_user')
+      localStorage.removeItem('auth_token')
+    }
   }
 
   return (

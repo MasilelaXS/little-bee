@@ -1,9 +1,8 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { BookOpen, Calculator, Sprout, MessageCircle, Baby, Users, Palette, BookMarked, Star, Backpack, Plus, PenTool, GraduationCap, Heart, Brain, Activity } from 'lucide-react'
 import { useInstitution } from '../contexts/InstitutionContext'
-import dataService from '../data/dataService'
 
 interface Subject {
   name: string
@@ -20,32 +19,173 @@ interface FeatureArea {
   accent?: boolean
 }
 
+interface CurriculumData {
+  description: string
+  programsByAge?: Record<string, Subject[]>
+  subjectsByGrade?: Record<string, Subject[]>
+  developmentAreas?: FeatureArea[]
+  academicFeatures?: FeatureArea[]
+}
+
 const Subjects: React.FC = () => {
   const { activeInstitution } = useInstitution()
+  const [curriculumData, setCurriculumData] = useState<CurriculumData | null>(null)
+  const [loading, setLoading] = useState(true)
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1
   })
 
-  // Get curriculum data from data service
-  const curriculumData = dataService.getCurriculum(activeInstitution)
+  // Set curriculum data based on active institution
+  useEffect(() => {
+    // Hardcoded curriculum data
+    const hardcodedCurriculum = {
+      daycare: {
+        description: 'An exceptional Early Childhood Development program designed to prepare your child for any South African or International primary school.',
+        programsByAge: {
+          '0-12 months': [
+            { name: 'Infant Care Program', description: 'Specialized care and early sensory development for babies', icon: 'Baby', color: 'bg-pink-400' }
+          ],
+          '1-2 years': [
+            { name: 'Toddler Development', description: 'Motor skills development and basic language introduction', icon: 'Users', color: 'bg-blue-400' }
+          ],
+          '3-4 years': [
+            { name: 'Pre-School Preparation', description: 'Social skills, early literacy, and school readiness', icon: 'GraduationCap', color: 'bg-green-400' }
+          ],
+          'Grade R': [
+            { name: 'Grade R Program', description: 'Comprehensive school readiness program', icon: 'BookOpen', color: 'bg-purple-400' }
+          ]
+        },
+        developmentAreas: [
+          {
+            title: 'Physical Development',
+            description: 'Gross and fine motor skills development through play and activities',
+            icon: 'Activity',
+            features: [
+              'Gross motor skills development',
+              'Fine motor coordination',
+              'Balance and spatial awareness',
+              'Active outdoor play'
+            ]
+          },
+          {
+            title: 'Cognitive Development',
+            description: 'Problem-solving and critical thinking skills development',
+            icon: 'Brain',
+            features: [
+              'Problem-solving activities',
+              'Memory and concentration games',
+              'Critical thinking exercises',
+              'Creative exploration'
+            ]
+          },
+          {
+            title: 'Social & Emotional',
+            description: 'Building relationships and emotional intelligence',
+            icon: 'Heart',
+            features: [
+              'Social interaction skills',
+              'Emotional regulation',
+              'Empathy development',
+              'Communication skills'
+            ],
+            accent: true
+          }
+        ]
+      },
+      memis: {
+        description: 'A comprehensive primary education curriculum covering Grades 1-5, building strong foundations for academic success.',
+        subjectsByGrade: {
+          'Grade 1-3': [
+            { name: 'English HL', description: 'Home Language - Reading, writing, and communication skills', icon: 'BookOpen', color: 'bg-blue-500' },
+            { name: 'Mathematics HL', description: 'Home Language - Number concepts and problem solving', icon: 'Calculator', color: 'bg-red-500' },
+            { name: 'Life Skills HL', description: 'Home Language - Social awareness and life preparation', icon: 'Users', color: 'bg-green-500' },
+            { name: 'Afrikaans AL', description: 'Additional Language - Second language development', icon: 'MessageCircle', color: 'bg-orange-500' }
+          ],
+          'Grade 4-5': [
+            { name: 'English HL', description: 'Home Language - Advanced reading and literature', icon: 'BookOpen', color: 'bg-blue-500' },
+            { name: 'Afrikaans AL/Sepedi AL', description: 'Additional Language - Second language proficiency', icon: 'MessageCircle', color: 'bg-orange-500' },
+            { name: 'Mathematics HL', description: 'Home Language - Advanced mathematical concepts', icon: 'Calculator', color: 'bg-red-500' },
+            { name: 'Life Skills HL', description: 'Home Language - Personal and social development', icon: 'Users', color: 'bg-green-500' },
+            { name: 'Natural Sciences and Technology HL', description: 'Home Language - Scientific inquiry and technology', icon: 'Sprout', color: 'bg-teal-500' },
+            { name: 'Social Sciences HL', description: 'Home Language - History and geography studies', icon: 'BookMarked', color: 'bg-purple-500' }
+          ]
+        },
+        academicFeatures: [
+          {
+            title: 'CAPS Curriculum',
+            description: 'Aligned with South African national curriculum standards',
+            icon: 'Star',
+            features: [
+              'Department of Education approved',
+              'Grade-appropriate learning outcomes',
+              'Continuous assessment methods',
+              'Progress tracking and reporting'
+            ]
+          },
+          {
+            title: 'Small Classes',
+            description: 'Individual attention with optimal teacher-to-student ratios',
+            icon: 'Users',
+            features: [
+              'Maximum 25 learners per class',
+              'Individual attention',
+              'Differentiated learning',
+              'Personalized feedback'
+            ]
+          },
+          {
+            title: 'Extra-Curricular',
+            description: 'Sports, arts, and cultural development programs',
+            icon: 'Palette',
+            features: [
+              'Sports programs',
+              'Arts and crafts',
+              'Cultural activities',
+              'Leadership development'
+            ],
+            accent: true
+          }
+        ]
+      }
+    }
+    
+    setLoading(true)
+    setTimeout(() => {
+      setCurriculumData(hardcodedCurriculum[activeInstitution])
+      setLoading(false)
+    }, 500) // Small delay to show loading state
+  }, [activeInstitution])
+
+  if (loading) {
+    return (
+      <section className="py-24 bg-gradient-to-b from-purple-50 to-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center">
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+            <p className="mt-4 text-gray-600">Loading curriculum...</p>
+          </div>
+        </div>
+      </section>
+    )
+  }
   
   // Type-safe data access
   const isDaycare = activeInstitution === 'daycare'
   const isMemis = activeInstitution === 'memis'
   
-  const subjects = isMemis && curriculumData?.data && 'subjectsByGrade' in curriculumData.data 
-    ? (curriculumData.data as {subjectsByGrade: Record<string, Subject[]>}).subjectsByGrade || {} 
+  const subjects = isMemis && curriculumData && 'subjectsByGrade' in curriculumData 
+    ? (curriculumData as {subjectsByGrade: Record<string, Subject[]>}).subjectsByGrade || {} 
     : {}
     
-  const programs = isDaycare && curriculumData?.data && 'programsByAge' in curriculumData.data 
-    ? (curriculumData.data as {programsByAge: Record<string, Subject[]>}).programsByAge || {} 
+  const programs = isDaycare && curriculumData && 'programsByAge' in curriculumData 
+    ? (curriculumData as {programsByAge: Record<string, Subject[]>}).programsByAge || {} 
     : {}
     
-  const features = curriculumData?.data && 'academicFeatures' in curriculumData.data 
-    ? (curriculumData.data as {academicFeatures: FeatureArea[]}).academicFeatures || []
-    : curriculumData?.data && 'developmentAreas' in curriculumData.data 
-    ? (curriculumData.data as {developmentAreas: FeatureArea[]}).developmentAreas || []
+  const features = curriculumData && 'academicFeatures' in curriculumData 
+    ? (curriculumData as {academicFeatures: FeatureArea[]}).academicFeatures || []
+    : curriculumData && 'developmentAreas' in curriculumData 
+    ? (curriculumData as {developmentAreas: FeatureArea[]}).developmentAreas || []
     : []
 
   const containerVariants = {
@@ -98,7 +238,7 @@ const Subjects: React.FC = () => {
             </h2>
             <div className="w-24 h-1 bg-amber-500 mx-auto mb-8"></div>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              {curriculumData?.data.description || 
+              {curriculumData?.description || 
                 (activeInstitution === 'daycare' 
                   ? "An exceptional Early Childhood Development program designed to prepare your child for any South African or International primary school."
                   : "A comprehensive primary education curriculum covering Grades 1-5, building strong foundations for academic success."

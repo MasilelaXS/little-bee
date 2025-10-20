@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Save, ArrowLeft, Plus, Trash2 } from 'lucide-react'
-import feeStructuresData from '../../data/feeStructures.json'
 
 interface FeeStructure {
   id: number
@@ -45,12 +44,11 @@ const FeeStructureEditor: React.FC<FeeStructureEditorProps> = ({ onBack }) => {
   const [successMessage, setSuccessMessage] = useState('')
 
   useEffect(() => {
-    setFeeStructures(feeStructuresData as Record<string, FeeStructure>)
-    const firstKey = Object.keys(feeStructuresData)[0]
-    if (firstKey && feeStructuresData[firstKey as keyof typeof feeStructuresData]) {
-      setSelectedStructure(firstKey)
-      setEditingData(feeStructuresData[firstKey as keyof typeof feeStructuresData] as FeeStructure)
-    }
+    // Initialize with empty data - this component is deprecated
+    // Fee structures are now managed through the API in DataEditor
+    setFeeStructures({})
+    setSelectedStructure('')
+    setEditingData(null)
   }, [])
 
   const handleStructureChange = (structureKey: string) => {

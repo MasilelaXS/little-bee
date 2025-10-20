@@ -122,9 +122,12 @@ const Hero: React.FC = () => {
           
           <motion.a
             href={activeInstitution === 'daycare' 
-              ? '/assets/pdfs/application-forms-little-bee-2026.pdf'
-              : '/assets/pdfs/application-forms-memis-2026.pdf'}
+              ? '/downloads/application-forms-little-bee-2026.pdf'
+              : '/downloads/application-forms-memis-2026.pdf'}
             target="_blank"
+            download={activeInstitution === 'daycare' 
+              ? 'application-forms-little-bee-2026.pdf'
+              : 'application-forms-memis-2026.pdf'}
             className="bg-transparent border-2 border-white hover:bg-white text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300"
             style={{'--hover-text-color': '#84b693'} as React.CSSProperties}
             onMouseEnter={(e) => {

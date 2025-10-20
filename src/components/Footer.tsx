@@ -127,8 +127,9 @@ const Footer: React.FC = () => {
               ].map((doc, index) => (
                 <a
                   key={index}
-                  href={`/assets/pdfs/${doc.file}`}
+                  href={`/downloads/${doc.file}`}
                   target="_blank"
+                  download={doc.file}
                   className="block text-amber-200 hover:text-white transition-colors text-sm"
                 >
                   📄 {doc.name}

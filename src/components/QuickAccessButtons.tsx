@@ -42,14 +42,14 @@ const QuickAccessButtons: React.FC<QuickAccessButtonsProps> = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
+        className="fixed inset-0 bg-black/20 z-50 flex items-center justify-center p-4"
         onClick={closeComponent}
       >
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
-          className="bg-white rounded-lg max-w-6xl max-h-[90vh] overflow-auto relative"
+          className="bg-white rounded-lg max-w-6xl w-full max-h-[90vh] overflow-auto relative mx-4"
           onClick={(e) => e.stopPropagation()}
         >
           <button
@@ -87,15 +87,16 @@ const QuickAccessButtons: React.FC<QuickAccessButtonsProps> = ({
           {/* PDF Downloads */}
           {(activeInstitution === 'daycare' ? [
             { name: 'Application Form', file: 'application-forms-little-bee-2026.pdf' },
-            { name: 'Required Documents', file: 'required-documents-2025.pdf' }
+            { name: 'Required Documents', file: 'required-documents-2026.pdf' }
           ] : [
             { name: 'Application Form', file: 'application-forms-memis-2026.pdf' },
-            { name: 'Required Documents', file: 'required-documents-2025.pdf' }
+            { name: 'Required Documents', file: 'required-documents-2026.pdf' }
           ]).map((doc, index) => (
             <a
               key={index}
-              href={`/assets/pdfs/${doc.file}`}
+              href={`/downloads/${doc.file}`}
               target="_blank"
+              download={doc.file}
               className="flex items-center text-sm text-gray-700 hover:text-amber-800 transition-colors"
             >
               <FileText className="w-4 h-4 mr-2" />
@@ -138,15 +139,16 @@ const QuickAccessButtons: React.FC<QuickAccessButtonsProps> = ({
         {/* PDF Downloads */}
         {(activeInstitution === 'daycare' ? [
           { name: 'Application Form', file: 'application-forms-little-bee-2026.pdf' },
-          { name: 'Required Documents', file: 'required-documents-2025.pdf' }
+          { name: 'Required Documents', file: 'required-documents-2026.pdf' }
         ] : [
           { name: 'Application Form', file: 'application-forms-memis-2026.pdf' },
-          { name: 'Required Documents', file: 'required-documents-2025.pdf' }
+          { name: 'Required Documents', file: 'required-documents-2026.pdf' }
         ]).map((doc, index) => (
           <motion.a
             key={index}
-            href={`/assets/pdfs/${doc.file}`}
+            href={`/downloads/${doc.file}`}
             target="_blank"
+            download={doc.file}
             className="flex items-center p-3 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors group"
             whileHover={{ x: 5 }}
             transition={{ duration: 0.2 }}

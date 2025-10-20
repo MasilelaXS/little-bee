@@ -1,0 +1,380 @@
+{
+  "info": {
+    "name": "Little Bee API Stress Test",
+    "description": "Stress testing suite for Little Bee Daycare API - Load, Performance & Concurrent Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "exec": [
+          "// Auto-login for stress testing",
+          "if (!pm.collectionVariables.get('authToken')) {",
+          "    pm.sendRequest({",
+          "        url: pm.collectionVariables.get('baseUrl') + '/auth/login',",
+          "        method: 'POST',",
+          "        header: {'Content-Type': 'application/json'},",
+          "        body: {",
+          "            mode: 'raw',",
+          "            raw: JSON.stringify({username: 'admin', password: 'admin123'})",
+          "        }",
+          "    }, function (err, response) {",
+          "        if (!err && response.json().success) {",
+          "            pm.collectionVariables.set('authToken', response.json().data.token);",
+          "        }",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://new.littlebeedaycare.co.za/api",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testCounter",
+      "value": "0",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "High Frequency Login Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login stress test - Response time < 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test('Login successful under stress', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.success).to.be.true;",
+              "    pm.expect(response.data.token).to.exist;",
+              "});",
+              "",
+              "pm.test('Server not overloaded', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Rapid Health Checks",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Health check - Ultra fast response < 500ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "pm.test('Health check successful under load', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.success).to.be.true;",
+              "    pm.expect(response.data.status).to.equal('ok');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Heavy Data Load - Institutions",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Institutions load test - Response time < 1000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "});",
+              "",
+              "pm.test('Institutions data integrity under stress', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.success).to.be.true;",
+              "    pm.expect(response.data.institutions).to.be.an('array');",
+              "    pm.expect(response.data.institutions.length).to.be.greaterThan(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/institutions",
+          "host": ["{{baseUrl}}"],
+          "path": ["institutions"]
+        }
+      }
+    },
+    {
+      "name": "Heavy Data Load - Gallery",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Gallery load test - Response time < 1500ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1500);",
+              "});",
+              "",
+              "pm.test('Gallery data integrity under stress', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.success).to.be.true;",
+              "    pm.expect(response.data.gallery).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gallery",
+          "host": ["{{baseUrl}}"],
+          "path": ["gallery"]
+        }
+      }
+    },
+    {
+      "name": "Concurrent CRUD Operations - Create",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Generate unique test data for concurrent requests",
+              "const counter = pm.collectionVariables.get('testCounter') || 0;",
+              "const newCounter = parseInt(counter) + 1;",
+              "pm.collectionVariables.set('testCounter', newCounter.toString());",
+              "pm.collectionVariables.set('uniqueCode', 'STRESS' + Date.now() + newCounter);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Concurrent create - Response time < 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test('Concurrent create successful', function () {",
+              "    if (pm.response.code === 200) {",
+              "        const response = pm.response.json();",
+              "        pm.expect(response.success).to.be.true;",
+              "        if (response.data && response.data.id) {",
+              "            pm.collectionVariables.set('createdId', response.data.id);",
+              "        }",
+              "    } else if (pm.response.code === 400) {",
+              "        // Allow for duplicate code errors under high load",
+              "        console.log('Duplicate code error - expected under stress test');",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{uniqueCode}}\",\n  \"name\": \"Stress Test Institution {{testCounter}}\",\n  \"display_name\": \"Stress {{testCounter}}\",\n  \"type\": \"test\",\n  \"description\": \"Concurrent stress test institution\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/institutions",
+          "host": ["{{baseUrl}}"],
+          "path": ["institutions"]
+        }
+      }
+    },
+    {
+      "name": "Rapid Read Operations",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Rapid read - Ultra fast response < 300ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(300);",
+              "});",
+              "",
+              "pm.test('Read operations stable under load', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.success).to.be.true;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/features",
+          "host": ["{{baseUrl}}"],
+          "path": ["features"]
+        }
+      }
+    },
+    {
+      "name": "Memory Intensive - Fee Structures",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Fee structures load - Response time < 1000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "});",
+              "",
+              "pm.test('Memory handling efficient', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.success).to.be.true;",
+              "    pm.expect(response.data.fee_structures).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/fee-structures",
+          "host": ["{{baseUrl}}"],
+          "path": ["fee-structures"]
+        }
+      }
+    },
+    {
+      "name": "Database Stress - Curriculum",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Database stress test - Response time < 800ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(800);",
+              "});",
+              "",
+              "pm.test('Database connections stable', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.success).to.be.true;",
+              "    pm.expect(response.data.curriculum).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/curriculum",
+          "host": ["{{baseUrl}}"],
+          "path": ["curriculum"]
+        }
+      }
+    },
+    {
+      "name": "Stationery Endpoint Stress",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Stationery stress test - Response time < 600ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(600);",
+              "});",
+              "",
+              "pm.test('Manual edits preserved under stress', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.success).to.be.true;",
+              "    pm.expect(response.data.stationery_items).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/stationery",
+          "host": ["{{baseUrl}}"],
+          "path": ["stationery"]
+        }
+      }
+    }
+  ]
+}

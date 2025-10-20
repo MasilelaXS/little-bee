@@ -58,7 +58,7 @@ const InstitutionSelector: React.FC<InstitutionSelectorProps> = ({ activeInstitu
               className="h-12 w-auto mb-3 rounded"
             />
             <h4 className="font-bold text-lg mb-2">MEMIS Primary School</h4>
-            <p className="text-sm opacity-90">Grades 1 - 4</p>
+            <p className="text-sm opacity-90">Grades 1 - 5</p>
             <p className="text-xs opacity-75 mt-1">Formal Primary Education</p>
           </div>
         </motion.button>

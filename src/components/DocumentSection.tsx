@@ -36,14 +36,14 @@ const DocumentSection: React.FC<DocumentSectionProps> = ({ activeInstitution }) 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
+        className="fixed inset-0 bg-black/20 z-50 flex items-center justify-center p-4"
         onClick={closeComponent}
       >
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
-          className="bg-white rounded-lg max-w-6xl max-h-[90vh] overflow-auto relative"
+          className="bg-white rounded-lg max-w-6xl w-full max-h-[90vh] overflow-auto relative mx-4"
           onClick={(e) => e.stopPropagation()}
         >
           <button
@@ -98,32 +98,45 @@ const DocumentSection: React.FC<DocumentSectionProps> = ({ activeInstitution }) 
 
             {/* Stationery List */}
             <div className="mb-6">
-              <motion.button
-                onClick={() => setActiveComponent('stationery')}
-                className="w-full flex items-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors group border border-green-200"
-                whileHover={{ x: 5 }}
-                transition={{ duration: 0.2 }}
-              >
-                <BookOpen className="w-5 h-5 text-green-600 mr-3" />
-                <div className="text-left">
-                  <div className="font-semibold text-gray-800 group-hover:text-green-800 transition-colors">
-                    2026 Stationery List
+              <div className="space-y-2">
+                <motion.button
+                  onClick={() => setActiveComponent('stationery')}
+                  className="w-full flex items-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors group border border-green-200"
+                  whileHover={{ x: 5 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <BookOpen className="w-5 h-5 text-green-600 mr-3" />
+                  <div className="text-left flex-1">
+                    <div className="font-semibold text-gray-800 group-hover:text-green-800 transition-colors">
+                      2026 Stationery List
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      {activeInstitution === 'daycare' 
+                        ? 'Age-appropriate supplies and learning materials'
+                        : 'Grade-specific supplies and textbook requirements'
+                      }
+                    </div>
                   </div>
-                  <div className="text-sm text-gray-600">
-                    {activeInstitution === 'daycare' 
-                      ? 'Age-appropriate supplies and learning materials'
-                      : 'Grade-specific supplies and textbook requirements'
-                    }
-                  </div>
-                </div>
-              </motion.button>
+                </motion.button>
+                <motion.a
+                  href="/downloads/fees-structure-stationery-2026.pdf"
+                  target="_blank"
+                  download="fees-structure-stationery-2026.pdf"
+                  className="block w-full text-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm rounded-lg transition-colors"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  📄 Download Stationery PDF
+                </motion.a>
+              </div>
             </div>
 
             {/* Application Form */}
             <div className="mb-6">
               <motion.a
-                href={`/assets/pdfs/${activeInstitution === 'daycare' ? 'application-forms-little-bee-2026.pdf' : 'application-forms-memis-2026.pdf'}`}
+                href={`/downloads/${activeInstitution === 'daycare' ? 'application-forms-little-bee-2026.pdf' : 'application-forms-memis-2026.pdf'}`}
                 target="_blank"
+                download={activeInstitution === 'daycare' ? 'application-forms-little-bee-2026.pdf' : 'application-forms-memis-2026.pdf'}
                 className="flex items-center p-4 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors group border border-amber-200"
                 whileHover={{ x: 5 }}
                 transition={{ duration: 0.2 }}
@@ -142,10 +155,22 @@ const DocumentSection: React.FC<DocumentSectionProps> = ({ activeInstitution }) 
 
             {/* Required Documents */}
             <div className="bg-gray-50 p-4 rounded-lg border">
-              <h4 className="font-semibold text-gray-800 mb-3 flex items-center">
-                <FileText className="w-5 h-5 text-gray-600 mr-2" />
-                Required Documents When Applying
-              </h4>
+              <div className="flex items-center justify-between mb-3">
+                <h4 className="font-semibold text-gray-800 flex items-center">
+                  <FileText className="w-5 h-5 text-gray-600 mr-2" />
+                  Required Documents When Applying
+                </h4>
+                <motion.a
+                  href="/downloads/required-documents-2026.pdf"
+                  target="_blank"
+                  download="required-documents-2026.pdf"
+                  className="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white text-sm rounded-lg transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Download PDF
+                </motion.a>
+              </div>
               <p className="text-sm text-red-600 font-medium mb-3">
                 APPLICATIONS WILL NOT BE PROCESSED UNLESS THE DOCUMENTS REQUESTED BELOW ARE ATTACHED
               </p>
