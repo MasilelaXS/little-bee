@@ -188,7 +188,7 @@ const Contact: React.FC = () => {
               <div className="space-y-2">
                 {[
                   { name: '2026 Application Form', file: 'application-forms-little-bee-2026.pdf' },
-                  { name: 'Stationery List', file: 'fees-structure-stationery-2026.pdf' },
+                  { name: 'Stationery List', file: 'FEES STRUCTURE AND STATIONERY 2026 LITTLE BEE.pdf' },
                   { name: 'Required Documents', file: 'required-documents-2026.pdf' }
                 ].map((doc, index) => (
                   <motion.a

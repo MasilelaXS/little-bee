@@ -119,9 +119,13 @@ const DocumentSection: React.FC<DocumentSectionProps> = ({ activeInstitution }) 
                   </div>
                 </motion.button>
                 <motion.a
-                  href="/downloads/fees-structure-stationery-2026.pdf"
+                  href={activeInstitution === 'daycare' 
+                    ? '/downloads/FEES STRUCTURE AND STATIONERY 2026 LITTLE BEE.pdf'
+                    : '/downloads/FEES STRUCTURE  Stationery 2026 MEMIS.pdf'}
                   target="_blank"
-                  download="fees-structure-stationery-2026.pdf"
+                  download={activeInstitution === 'daycare' 
+                    ? 'FEES STRUCTURE AND STATIONERY 2026 LITTLE BEE.pdf'
+                    : 'FEES STRUCTURE  Stationery 2026 MEMIS.pdf'}
                   className="block w-full text-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm rounded-lg transition-colors"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}

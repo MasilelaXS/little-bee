@@ -92,7 +92,7 @@ const MemisStationeryList: React.FC = () => {
         className="text-center mb-6"
       >
         <a
-          href="/downloads/fees-structure-stationery-2026.pdf"
+          href="/downloads/FEES STRUCTURE  Stationery 2026 MEMIS.pdf"
           download
           className="inline-flex items-center px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
         >

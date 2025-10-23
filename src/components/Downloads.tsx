@@ -49,24 +49,24 @@ const Downloads: React.FC<DownloadsProps> = ({
       size: '2.3 MB'
     },
     {
-      id: 'fees-stationery-2025',
-      name: 'Stationery & Fees 2025',
-      description: 'Current year stationery list and fee structure',
-      file: 'fees-structure-stationery-2025.pdf',
+      id: 'fees-stationery-2026-littlebee',
+      name: 'Little Bee Stationery & Fees 2026',
+      description: 'Little Bee stationery list and fee structure',
+      file: 'FEES STRUCTURE AND STATIONERY 2026 LITTLE BEE.pdf',
       icon: Calculator,
       category: 'fees',
-      institution: 'both',
-      year: '2025',
-      size: '1.8 MB'
+      institution: 'daycare',
+      year: '2026',
+      size: '2.1 MB'
     },
     {
-      id: 'fees-stationery-2026',
-      name: 'Stationery & Fees 2026',
-      description: 'Next year stationery list and fee structure',
-      file: 'fees-structure-stationery-2026.pdf',
+      id: 'fees-stationery-2026-memis',
+      name: 'MEMIS Stationery & Fees 2026',
+      description: 'MEMIS stationery list and fee structure',
+      file: 'FEES STRUCTURE  Stationery 2026 MEMIS.pdf',
       icon: Calculator,
       category: 'fees',
-      institution: 'both',
+      institution: 'memis',
       year: '2026',
       size: '1.9 MB'
     },
